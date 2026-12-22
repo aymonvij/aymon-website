@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aymon's website</title>
+<meta name="claude:search" content="A personal fun website with a big pixel picture that spells a name. Visitors pick a colour and paint over the squares. Below are a few favourites to fill in and a space saved for a game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This line asks search engines like Google not to list the site. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HELLO! This file holds the WORDS on the website.
+     style.css holds the LOOKS, and script.js holds the PIXEL PICTURE.
+     Change some words, save the file, and refresh the page to see it. -->
+
+<main>
+  <div id="wall" role="img" aria-label="A pixel picture of the name Aymon in front of hills and a sun"></div>
+
+  <div id="tools">
+    <div id="colours" role="group" aria-label="Pick a colour"></div>
+    <button id="mix" type="button">Mix it up</button>
+    <button id="reset" type="button">Start again</button>
+  </div>
+
+  <section id="hello">
+    <h1>Hi, I'm Aymon</h1>
+    <p>This is my website. Pick a colour and paint on my wall!</p>
+  </section>
+
+  <section id="likes">
+    <h2>Things I like</h2>
+    <!-- Change "Coming soon" to your own answers. -->
+    <dl>
+      <div><dt>Best game</dt><dd>Coming soon</dd></div>
+      <div><dt>Best food</dt><dd>Coming soon</dd></div>
+      <div><dt>Best animal</dt><dd>Coming soon</dd></div>
+    </dl>
+  </section>
+
+  <section id="game">
+    <h2>My game</h2>
+    <p>I might make a game one day. When I do, you can play it here.</p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
