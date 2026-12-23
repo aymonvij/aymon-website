@@ -70,3 +70,16 @@ dl {
 }
 dt { font-weight: bold; }
 dd { margin: 0; font-size: 26px; color: #c42a22; }
+
+.play {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 28px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.play:focus-visible { outline: 3px solid white; outline-offset: 2px; }

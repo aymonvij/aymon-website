@@ -1,0 +1,195 @@
+/* This file holds the LOOKS of the game's buttons and boxes. */
+:root {
+  color-scheme: light;
+  --ink: #17233f;
+  --sun: #ffd23f;
+  --red: #f0433a;
+  --grass: #3fae5a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #8fd3ff;
+  color: var(--ink);
+  font: 17px/1.4 ui-rounded, "Trebuchet MS", Verdana, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+p, h1, h2, ol, dl, dd { margin: 0; padding: 0; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+button, nav a {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+nav {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+nav a { display: grid; place-items: center; }
+#tokens {
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--sun);
+  font-weight: bold;
+}
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border: 3px solid white;
+  outline: 2px solid var(--ink);
+}
+#scores {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  min-width: 150px;
+  list-style: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink);
+  color: white;
+}
+#scores:empty { display: none; }
+#scores li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 12px; }
+#scores li.me { background: var(--sun); color: var(--ink); font-weight: bold; }
+#feed, #hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+}
+#feed:empty, #hint:empty { display: none; }
+#feed { top: 22%; }
+#hint { bottom: 92px; }
+#status {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+#status span { padding: 6px 14px; border-radius: 6px; background: white; }
+#healthbox { width: 200px; height: 36px; border: 4px solid var(--ink); border-radius: 6px; background: var(--ink); }
+#health { height: 100%; background: var(--grass); }
+#health.low { background: var(--red); }
+#hurt { position: absolute; inset: 0; box-shadow: inset 0 0 90px 20px var(--red); opacity: 0; }
+
+#start {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 16px;
+  padding: 124px 16px 24px;
+  background: rgb(255 210 63 / .9);
+  text-align: center;
+}
+h1 { font-size: clamp(38px, 8vw, 72px); line-height: 1; }
+h2 { font-size: 28px; line-height: 1.1; margin-bottom: 14px; }
+#play { min-height: 60px; padding: 0 48px; background: var(--red); color: white; font-size: 26px; text-shadow: 0 1px 2px var(--ink); }
+#keys { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 6px 32px; text-align: left; }
+#keys div { display: flex; flex-direction: column; }
+#keys dt { font-weight: bold; }
+#touchhelp { display: none; }
+
+#result {
+  position: fixed;
+  inset: auto 0;
+  top: 32%;
+  z-index: 1;
+  padding: 24px 16px;
+  background: var(--sun);
+  text-align: center;
+  font-size: 22px;
+}
+#result b { display: block; font-size: clamp(32px, 7vw, 60px); line-height: 1.1; }
+
+#touch { display: none; }
+#touch button { position: fixed; z-index: 1; width: 78px; height: 78px; padding: 0; touch-action: none; }
+#tHit { right: 16px; bottom: 76px; background: var(--red); color: white; }
+#tSpray { right: 104px; bottom: 76px; background: var(--sun); }
+#tTake { right: 16px; bottom: 164px; }
+#tJump { right: 104px; bottom: 164px; }
+@media (pointer: coarse) {
+  #touch.on { display: block; }
+  #keys { display: none; }
+  #touchhelp { display: block; }
+  #hint { bottom: 254px; }
+}
+@media (max-width: 640px) {
+  nav { left: 12px; gap: 6px; }
+  nav a, nav button, #tokens { padding: 0 10px; font-size: 15px; min-height: 44px; }
+  #scores { top: 116px; font-size: 14px; }
+  #healthbox { width: 120px; }
+  #status { font-size: 14px; gap: 6px; }
+  #status span { padding: 6px 8px; }
+}
+
+dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(23 35 63 / .6); }
+dialog button { background: var(--ink); color: white; }
+dialog button:disabled { background: #dfe3ea; color: #4a5468; cursor: default; }
+dialog form[method] { margin-top: 18px; }
+.can { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.can i { width: 32px; height: 40px; border-radius: 6px 6px 3px 3px; border-top: 8px solid var(--ink); }
+.can span { flex: 1; }
+#ranks { list-style: none; margin-bottom: 14px; }
+#ranks li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 2px solid #dfe3ea; }
+#ranks li.me { background: var(--sun); font-weight: bold; }
+#codeForm { display: flex; flex-wrap: wrap; gap: 10px; }
+#codeForm label { width: 100%; }
+#codeText { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 6px; font: inherit; }
+#codeSays { min-height: 24px; margin-top: 10px; font-weight: bold; }

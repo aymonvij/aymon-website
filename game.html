@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spray Arena</title>
+<meta name="claude:search" content="A first person arena game in blocky pixel style. The player spray paints a knife, axe, sword or hammer on a wall, pulls it off and fights three computer players. First to five wins tokens for new paint colours.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div id="cross"></div>
+  <ol id="scores"></ol>
+  <p id="feed" aria-live="polite"></p>
+  <p id="hint"></p>
+  <div id="status">
+    <div id="healthbox"><div id="health"></div></div>
+    <span id="weapon"></span>
+    <span id="can"></span>
+  </div>
+  <div id="hurt"></div>
+</div>
+
+<nav>
+  <a href="index.html">Home</a>
+  <span id="tokens"></span>
+  <button id="openShop" type="button">Paint shop</button>
+  <button id="openBoard" type="button">Leaderboard</button>
+  <button id="openCode" type="button">Code</button>
+</nav>
+
+<div id="start">
+  <h1>Spray Arena</h1>
+  <p>Paint a weapon on a wall, pull it off and use it. First to 5 wins!</p>
+  <button id="play" type="button">Play</button>
+  <dl id="keys">
+    <div><dt>W A S D</dt><dd>Walk</dd></div>
+    <div><dt>Mouse or arrow keys</dt><dd>Look around</dd></div>
+    <div><dt>Hold F or right click</dt><dd>Spray paint on a wall</dd></div>
+    <div><dt>E</dt><dd>Take your drawing off the wall</dd></div>
+    <div><dt>R</dt><dd>Rub out your drawing</dd></div>
+    <div><dt>Left click or Q</dt><dd>Hit</dd></div>
+    <div><dt>Space</dt><dd>Jump</dd></div>
+    <div><dt>Esc</dt><dd>Pause</dd></div>
+  </dl>
+  <p id="touchhelp">Left thumb walks, right thumb looks. Hold Spray and slide your thumb to draw.</p>
+</div>
+
+<div id="result" hidden></div>
+
+<div id="touch">
+  <button id="tJump" type="button">Jump</button>
+  <button id="tTake" type="button">Take</button>
+  <button id="tSpray" type="button">Spray</button>
+  <button id="tHit" type="button">Hit</button>
+</div>
+
+<dialog id="shop">
+  <h2>Paint shop</h2>
+  <div id="cans"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="board">
+  <h2>Leaderboard</h2>
+  <ol id="ranks"></ol>
+  <p>Total kills on this computer. Be number one to get the rainbow can.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="code">
+  <h2>Got a code?</h2>
+  <form id="codeForm">
+    <label for="codeText">Type it here</label>
+    <input id="codeText" autocomplete="off" spellcheck="false">
+    <button>Redeem</button>
+  </form>
+  <p id="codeSays" aria-live="polite"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
